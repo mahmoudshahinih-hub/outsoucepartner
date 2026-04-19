@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OutsourcePartner.nl — Premium BPO & Remote Teams for European Companies</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1F3C;
+    --navy-mid: #1A3256;
+    --blue: #1A6BCC;
+    --blue-light: #2A82F0;
+    --blue-faint: #EBF3FD;
+    --slate: #4A5568;
+    --slate-light: #718096;
+    --line: #E2E8F0;
+    --white: #FFFFFF;
+    --off: #F7F9FC;
+    --green: #0FA570;
+    --font-head: 'Sora', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--navy);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-family: var(--font-head);
+    font-size: 17px; font-weight: 700;
+    color: var(--navy); letter-spacing: -0.3px;
+  }
+  .logo span { color: var(--blue); }
+  .nav-links {
+    display: flex; gap: 32px; align-items: center; list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; font-weight: 500;
+    color: var(--slate); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .lang-toggle {
+    display: flex; border: 1px solid var(--line);
+    border-radius: 6px; overflow: hidden; margin-left: 8px;
+  }
+  .lang-btn {
+    padding: 5px 12px; font-size: 12px; font-weight: 600;
+    border: none; cursor: pointer; font-family: var(--font-body);
+    transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .lang-btn.active { background: var(--navy); color: white; }
+  .lang-btn:not(.active) { background: white; color: var(--slate); }
+  .lang-btn:not(.active):hover { background: var(--off); }
+  .nav-cta {
+    background: var(--blue); color: white;
+    border: none; border-radius: 8px;
+    padding: 9px 20px; font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: var(--font-body);
+    transition: background 0.2s; white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--blue-light); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 60%, #1F4080 100%);
+    padding: 100px 48px 96px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(26,107,204,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 860px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.85);
+    letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #22C55E; box-shadow: 0 0 6px #22C55E;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: 54px; font-weight: 700;
+    color: white; line-height: 1.12;
+    letter-spacing: -1.5px; margin-bottom: 24px; max-width: 720px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #60A5FA, #93C5FD);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 18px; color: rgba(255,255,255,0.72);
+    max-width: 560px; margin-bottom: 44px; line-height: 1.65; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--blue-light); color: white;
+    border: none; border-radius: 10px;
+    padding: 15px 28px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: var(--font-body);
+    transition: all 0.2s; box-shadow: 0 4px 20px rgba(26,107,204,0.4);
+  }
+  .btn-primary:hover { background: #3A92FF; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 10px;
+    padding: 15px 28px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-body); transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+  .hero-stat-num {
+    font-family: var(--font-head); font-size: 28px; font-weight: 700;
+    color: white; letter-spacing: -0.5px;
+  }
+  .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--off); border-bottom: 1px solid var(--line);
+    padding: 22px 48px;
+    display: flex; align-items: center; gap: 48px; justify-content: center; flex-wrap: wrap;
+  }
+  .trust-label {
+    font-size: 12px; font-weight: 600; color: var(--slate-light);
+    letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap;
+  }
+  .trust-logos { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+  .trust-logo-item {
+    font-family: var(--font-head); font-size: 15px; font-weight: 600;
+    color: #B0BEC5; letter-spacing: -0.3px;
+  }
+
+  /* SECTIONS */
+  .section { padding: 88px 48px; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-head); font-size: 38px; font-weight: 700;
+    color: var(--navy); letter-spacing: -1px; line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--slate); line-height: 1.65;
+    max-width: 540px; font-weight: 300;
+  }
+  .section-header { margin-bottom: 56px; }
+
+  /* WHY GRID */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  }
+  .why-item {
+    padding: 36px 40px; border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line); transition: background 0.2s;
+  }
+  .why-item:hover { background: var(--blue-faint); }
+  .why-item:nth-child(2n) { border-right: none; }
+  .why-item:nth-child(n+5) { border-bottom: none; }
+  .why-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--blue-faint); display: flex; align-items: center;
+    justify-content: center; margin-bottom: 16px; font-size: 20px;
+  }
+  .why-title {
+    font-family: var(--font-head); font-size: 16px; font-weight: 600;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .why-desc { font-size: 14px; color: var(--slate); line-height: 1.6; }
+
+  /* SERVICES */
+  .services-bg { background: var(--navy); }
+  .services-bg .section-label { color: #60A5FA; }
+  .services-bg .section-title { color: white; }
+  .services-bg .section-sub { color: rgba(255,255,255,0.55); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 24px 20px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .service-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.2); transform: translateY(-2px);
+  }
+  .service-icon { font-size: 22px; margin-bottom: 12px; }
+  .service-name {
+    font-family: var(--font-head); font-size: 13px; font-weight: 600;
+    color: white; line-height: 1.3;
+  }
+  .service-tag {
+    display: inline-block; margin-top: 10px;
+    font-size: 11px; color: #60A5FA; font-weight: 500;
+  }
+
+  /* LANGUAGE STRIP */
+  .lang-strip {
+    background: var(--blue-faint);
+    border-top: 1px solid #DBEAFE; border-bottom: 1px solid #DBEAFE;
+    padding: 28px 48px;
+    display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: center;
+  }
+  .lang-strip-label { font-size: 13px; font-weight: 600; color: var(--blue); }
+  .lang-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .lang-chip {
+    background: white; border: 1px solid #BFDBFE;
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 13px; font-weight: 500; color: var(--navy);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  }
+  .process-step { padding: 0 32px 0 0; }
+  .process-step:last-child { padding-right: 0; }
+  .step-num {
+    font-family: var(--font-head); font-size: 11px; font-weight: 700;
+    color: var(--blue); letter-spacing: 1px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .step-num::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+  .process-step:last-child .step-num::after { display: none; }
+  .step-title {
+    font-family: var(--font-head); font-size: 17px; font-weight: 600;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .step-desc { font-size: 14px; color: var(--slate); line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .testimonial-card {
+    background: white; border: 1px solid var(--line);
+    border-radius: 14px; padding: 32px 28px; transition: box-shadow 0.2s;
+  }
+  .testimonial-card:hover { box-shadow: 0 8px 32px rgba(13,31,60,0.08); }
+  .stars { color: #F59E0B; font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial-text {
+    font-size: 15px; color: var(--slate); line-height: 1.7;
+    margin-bottom: 20px; font-style: italic;
+  }
+  .author-name { font-weight: 600; color: var(--navy); font-size: 13px; }
+  .author-role { color: var(--slate-light); font-size: 13px; margin-top: 2px; }
+
+  /* CTA BLOCK */
+  .cta-block {
+    background: linear-gradient(135deg, var(--navy) 0%, #1A3A6E 100%);
+    border-radius: 20px; padding: 64px 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px; flex-wrap: wrap; position: relative; overflow: hidden;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute; right: -60px; top: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(42,130,240,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: var(--font-head); font-size: 32px; font-weight: 700;
+    color: white; letter-spacing: -0.8px; line-height: 1.25; max-width: 480px;
+  }
+  .cta-sub { font-size: 15px; color: rgba(255,255,255,0.6); margin-top: 10px; font-weight: 300; }
+  .cta-actions { display: flex; gap: 12px; flex-shrink: 0; flex-wrap: wrap; }
+  .btn-white {
+    background: white; color: var(--navy);
+    border: none; border-radius: 10px;
+    padding: 14px 26px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: var(--font-body); transition: all 0.2s; white-space: nowrap;
+  }
+  .btn-white:hover { background: #F0F6FF; transform: translateY(-1px); }
+  .btn-outline-white {
+    background: transparent; color: white;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 10px;
+    padding: 14px 26px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-body); transition: all 0.2s; white-space: nowrap;
+  }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.6); }
+
+  /* FOOTER */
+  .footer { background: #060F1E; padding: 56px 48px 32px; }
+  .footer-top {
+    display: flex; justify-content: space-between; gap: 48px;
+    margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 10px; max-width: 200px; line-height: 1.6; }
+  .footer-col h4 {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; font-size: 14px; color: rgba(255,255,255,0.55);
+    text-decoration: none; margin-bottom: 10px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 24px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .eu-badge {
+    background: rgba(255,255,255,0.07); border-radius: 4px;
+    padding: 4px 8px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4);
+  }
+  .footer-eu { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* LANGUAGE TOGGLE LOGIC */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">Outsource<span>Partner</span>.nl</div>
+  <ul class="nav-links">
+    <li><a href="#" class="en-content">Services</a><a href="#" class="nl-content hidden">Diensten</a></li>
+    <li><a href="#" class="en-content">How it works</a><a href="#" class="nl-content hidden">Hoe het werkt</a></li>
+    <li><a href="#" class="en-content">Industries</a><a href="#" class="nl-content hidden">Sectoren</a></li>
+    <li><a href="#" class="en-content">About</a><a href="#" class="nl-content hidden">Over ons</a></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-nl" onclick="setLang('nl')">NL</button>
+    </div>
+    <button class="nav-cta en-content">Book a free call</button>
+    <button class="nav-cta nl-content hidden">Gratis gesprek</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span class="en-content">Trusted BPO partner for European companies</span>
+      <span class="nl-content hidden">Betrouwbare BPO-partner voor Europese bedrijven</span>
+    </div>
+    <h1 class="en-content">Outsource smarter.<br>Scale faster.<br><em>Grow with confidence.</em></h1>
+    <h1 class="nl-content hidden">Slim uitbesteden.<br>Sneller groeien.<br><em>Met vertrouwen schalen.</em></h1>
+    <p class="hero-sub en-content">Premium customer support, multilingual teams, and dedicated remote staff — built for Dutch and European companies that demand quality, not just cost savings.</p>
+    <p class="hero-sub nl-content hidden">Premium klantenservice, meertalige teams en toegewijde remote medewerkers — speciaal voor Nederlandse en Europese bedrijven die kwaliteit verwachten, niet alleen kostenbesparing.</p>
+    <div class="hero-actions">
+      <button class="btn-primary en-content">Get a free team proposal →</button>
+      <button class="btn-primary nl-content hidden">Ontvang een gratis voorstel →</button>
+      <button class="btn-ghost en-content">See how it works</button>
+      <button class="btn-ghost nl-content hidden">Bekijk hoe het werkt</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">48h</div><div class="hero-stat-label en-content">Average team setup time</div><div class="hero-stat-label nl-content hidden">Gemiddelde opstarttijd</div></div>
+      <div><div class="hero-stat-num">6+</div><div class="hero-stat-label en-content">Languages supported</div><div class="hero-stat-label nl-content hidden">Ondersteunde talen</div></div>
+      <div><div class="hero-stat-num">60%</div><div class="hero-stat-label en-content">Average cost reduction</div><div class="hero-stat-label nl-content hidden">Gemiddelde kostenbesparing</div></div>
+      <div><div class="hero-stat-num">EU TZ</div><div class="hero-stat-label en-content">Timezone alignment</div><div class="hero-stat-label nl-content hidden">Europese tijdzone</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-label en-content">Trusted by companies in</span>
+  <span class="trust-label nl-content hidden">Vertrouwd door bedrijven in</span>
+  <div class="trust-logos">
+    <span class="trust-logo-item">🇳🇱 Nederland</span>
+    <span class="trust-logo-item">🇧🇪 België</span>
+    <span class="trust-logo-item">🇩🇪 Deutschland</span>
+    <span class="trust-logo-item">🇫🇷 France</span>
+    <span class="trust-logo-item">🇬🇧 United Kingdom</span>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="section" style="background:var(--white);">
+  <div class="section-header">
+    <div class="section-label en-content">Why OutsourcePartner.nl</div>
+    <div class="section-label nl-content hidden">Waarom OutsourcePartner.nl</div>
+    <h2 class="section-title en-content">Not just outsourcing.<br>A growth partnership.</h2>
+    <h2 class="section-title nl-content hidden">Niet zomaar uitbesteden.<br>Een echte groeisamenwerking.</h2>
+    <p class="section-sub en-content">We don't sell seats — we build dedicated teams that integrate with your business, speak your language, and perform from day one.</p>
+    <p class="section-sub nl-content hidden">We verkopen geen plekken — we bouwen toegewijde teams die integreren met jouw bedrijf, jouw taal spreken en direct presteren.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-icon">🎯</div><div class="why-title en-content">Performance-first mindset</div><div class="why-title nl-content hidden">Prestatiegerichte aanpak</div><p class="why-desc en-content">Every team is trained, managed, and KPI-driven. You see results, not just headcount.</p><p class="why-desc nl-content hidden">Elk team is getraind, begeleid en KPI-gedreven. Jij ziet resultaten, geen abstracte cijfers.</p></div>
+    <div class="why-item"><div class="why-icon">🌍</div><div class="why-title en-content">Native multilingual agents</div><div class="why-title nl-content hidden">Moedertaalsprekende medewerkers</div><p class="why-desc en-content">Dutch, English, German, French, Italian, Spanish — real fluency, not translated scripts.</p><p class="why-desc nl-content hidden">Nederlands, Engels, Duits, Frans, Italiaans, Spaans — echte taalvaardigheid, geen vertaalde scripts.</p></div>
+    <div class="why-item"><div class="why-icon">⚡</div><div class="why-title en-content">Fast launch — 48 hours</div><div class="why-title nl-content hidden">Snel live — binnen 48 uur</div><p class="why-desc en-content">From first call to operational team in under 48 hours. No lengthy onboarding delays.</p><p class="why-desc nl-content hidden">Van eerste gesprek tot operationeel team in minder dan 48 uur. Geen lange opstarttrajecten.</p></div>
+    <div class="why-item"><div class="why-icon">💼</div><div class="why-title en-content">Fully managed operations</div><div class="why-title nl-content hidden">Volledig beheerd en ontzorgd</div><p class="why-desc en-content">HR, scheduling, quality control, and reporting — all handled on your behalf.</p><p class="why-desc nl-content hidden">HR, planning, kwaliteitscontrole en rapportage — wij regelen alles voor jou.</p></div>
+    <div class="why-item"><div class="why-icon">📈</div><div class="why-title en-content">Flexible scaling on demand</div><div class="why-title nl-content hidden">Flexibel op- en afschalen</div><p class="why-desc en-content">Add or reduce agents as your volume changes. Scale without risk or penalty.</p><p class="why-desc nl-content hidden">Medewerkers toevoegen of afschalen naarmate jouw volume verandert. Schalen zonder risico.</p></div>
+    <div class="why-item"><div class="why-icon">🕐</div><div class="why-title en-content">European timezone coverage</div><div class="why-title nl-content hidden">Europese tijdzone-dekking</div><p class="why-desc en-content">Your customers get supported during EU business hours — by teams that feel local.</p><p class="why-desc nl-content hidden">Jouw klanten worden geholpen tijdens Europese kantooruren — door teams die lokaal aanvoelen.</p></div>
+  </div>
+</section>
+
+<!-- LANGUAGE STRIP -->
+<div class="lang-strip">
+  <span class="lang-strip-label en-content">Languages we support:</span>
+  <span class="lang-strip-label nl-content hidden">Talen die wij ondersteunen:</span>
+  <div class="lang-chips">
+    <div class="lang-chip">🇳🇱 Dutch</div>
+    <div class="lang-chip">🇬🇧 English</div>
+    <div class="lang-chip">🇩🇪 German</div>
+    <div class="lang-chip">🇫🇷 French</div>
+    <div class="lang-chip">🇮🇹 Italian</div>
+    <div class="lang-chip">🇪🇸 Spanish</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-bg">
+  <div class="section-header">
+    <div class="section-label en-content">Our services</div>
+    <div class="section-label nl-content hidden">Onze diensten</div>
+    <h2 class="section-title en-content">One partner.<br>Every operation covered.</h2>
+    <h2 class="section-title nl-content hidden">Één partner.<br>Alle operaties gedekt.</h2>
+    <p class="section-sub en-content">From customer service to sales pipelines — we staff, train, and manage the teams your business needs to grow.</p>
+    <p class="section-sub nl-content hidden">Van klantenservice tot salesprocessen — wij werven, trainen en beheren de teams die jouw bedrijf nodig heeft om te groeien.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🎧</div><div class="service-name en-content">Customer Support Outsourcing</div><div class="service-name nl-content hidden">Klantenservice Outsourcing</div><span class="service-tag en-content">Most popular</span><span class="service-tag nl-content hidden">Meest gevraagd</span></div>
+    <div class="service-card"><div class="service-icon">🌐</div><div class="service-name en-content">Multilingual Support Teams</div><div class="service-name nl-content hidden">Meertalige Teams</div><span class="service-tag en-content">6 languages</span><span class="service-tag nl-content hidden">6 talen</span></div>
+    <div class="service-card"><div class="service-icon">💻</div><div class="service-name en-content">Virtual Assistants</div><div class="service-name nl-content hidden">Virtuele Assistenten</div><span class="service-tag en-content">Admin &amp; ops</span><span class="service-tag nl-content hidden">Admin &amp; ops</span></div>
+    <div class="service-card"><div class="service-icon">📋</div><div class="service-name en-content">Back Office Support</div><div class="service-name nl-content hidden">Back Office Ondersteuning</div><span class="service-tag en-content">Fully managed</span><span class="service-tag nl-content hidden">Volledig beheerd</span></div>
+    <div class="service-card"><div class="service-icon">🔍</div><div class="service-name en-content">Lead Generation Teams</div><div class="service-name nl-content hidden">Leadgeneratie Teams</div><span class="service-tag en-content">B2B &amp; B2C</span><span class="service-tag nl-content hidden">B2B &amp; B2C</span></div>
+    <div class="service-card"><div class="service-icon">📅</div><div class="service-name en-content">Appointment Setters / SDR</div><div class="service-name nl-content hidden">Afsprakenbeheer / SDR</div><span class="service-tag en-content">Sales pipeline</span><span class="service-tag nl-content hidden">Verkooppijplijn</span></div>
+    <div class="service-card"><div class="service-icon">📊</div><div class="service-name en-content">Sales Support</div><div class="service-name nl-content hidden">Salesondersteuning</div><span class="service-tag en-content">Outbound &amp; inbound</span><span class="service-tag nl-content hidden">Outbound &amp; inbound</span></div>
+    <div class="service-card"><div class="service-icon">🛒</div><div class="service-name en-content">E-commerce Customer Service</div><div class="service-name nl-content hidden">E-commerce Klantenservice</div><span class="service-tag en-content">Returns, orders, CX</span><span class="service-tag nl-content hidden">Retouren, bestellingen</span></div>
+    <div class="service-card"><div class="service-icon">🗂️</div><div class="service-name en-content">Admin Support</div><div class="service-name nl-content hidden">Administratieve Ondersteuning</div><span class="service-tag en-content">Data &amp; processing</span><span class="service-tag nl-content hidden">Data &amp; verwerking</span></div>
+    <div class="service-card"><div class="service-icon">👥</div><div class="service-name en-content">Dedicated Remote Teams</div><div class="service-name nl-content hidden">Dedicated Remote Teams</div><span class="service-tag en-content">Fully scalable</span><span class="service-tag nl-content hidden">Volledig schaalbaar</span></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--off);">
+  <div class="section-header">
+    <div class="section-label en-content">How it works</div>
+    <div class="section-label nl-content hidden">Hoe het werkt</div>
+    <h2 class="section-title en-content">From first call to live team in 4 steps.</h2>
+    <h2 class="section-title nl-content hidden">Van eerste gesprek naar live team in 4 stappen.</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step"><div class="step-num">01</div><div class="step-title en-content">Discovery call</div><div class="step-title nl-content hidden">Kennismakingsgesprek</div><p class="step-desc en-content">We discuss your needs, volumes, languages, and goals. No obligations, just clarity.</p><p class="step-desc nl-content hidden">We bespreken jouw behoeften, volumes, talen en doelen. Vrijblijvend en transparant.</p></div>
+    <div class="process-step"><div class="step-num">02</div><div class="step-title en-content">Custom team proposal</div><div class="step-title nl-content hidden">Maatwerk teamvoorstel</div><p class="step-desc en-content">You receive a tailored proposal within 24 hours — profiles, pricing, timeline.</p><p class="step-desc nl-content hidden">Binnen 24 uur ontvang je een voorstel op maat — profielen, tarieven en planning.</p></div>
+    <div class="process-step"><div class="step-num">03</div><div class="step-title en-content">Onboarding & training</div><div class="step-title nl-content hidden">Onboarding & training</div><p class="step-desc en-content">Your team learns your brand, tools, and workflows. We manage the full process.</p><p class="step-desc nl-content hidden">Jouw team leert jouw merk, tools en werkprocessen kennen. Wij beheren alles.</p></div>
+    <div class="process-step"><div class="step-num">04</div><div class="step-title en-content">Go live & scale</div><div class="step-title nl-content hidden">Live gaan & schalen</div><p class="step-desc en-content">Your team goes live. We monitor quality, report weekly, and scale as you grow.</p><p class="step-desc nl-content hidden">Jouw team gaat live. Wij monitoren kwaliteit, rapporteren wekelijks en schalen mee.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--white);">
+  <div class="section-header">
+    <div class="section-label en-content">Client results</div>
+    <div class="section-label nl-content hidden">Klantresultaten</div>
+    <h2 class="section-title en-content">What our clients say.</h2>
+    <h2 class="section-title nl-content hidden">Wat onze klanten zeggen.</h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text en-content">"Within two weeks we had a fully operational Dutch-speaking customer service team. Response times dropped by 60% and our CSAT scores went up immediately."</p><p class="testimonial-text nl-content hidden">"Binnen twee weken hadden we een volledig operationeel Nederlandstalig klantenservice-team. Responstijden daalden met 60% en onze klanttevredenheid steeg direct."</p><div class="author-name">Pieter van den Berg</div><div class="author-role">COO, Amsterdam E-commerce Brand</div></div>
+    <div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text en-content">"We needed German and Dutch SDRs fast. OutsourcePartner.nl delivered a qualified team that booked 30+ meetings in the first month. Remarkable speed and quality."</p><p class="testimonial-text nl-content hidden">"We hadden snel Duits- en Nederlandstalige SDR's nodig. OutsourcePartner.nl leverde een gekwalificeerd team dat in de eerste maand 30+ afspraken boekte. Indrukwekkend."</p><div class="author-name">Lena Müller</div><div class="author-role">Head of Sales, SaaS Company — Düsseldorf</div></div>
+    <div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text en-content">"We cut our customer support costs by 55% without any drop in quality. The agents are professional, reliable, and handle complex tickets without any issues."</p><p class="testimonial-text nl-content hidden">"We hebben onze klantenservicekosten met 55% verlaagd zonder kwaliteitsverlies. De medewerkers zijn professioneel, betrouwbaar en handelen complexe vragen vlekkeloos af."</p><div class="author-name">Thomas De Smedt</div><div class="author-role">CEO, Logistics Startup — Brussels</div></div>
+  </div>
+</section>
+
+<!-- CTA BLOCK -->
+<section class="section">
+  <div class="cta-block">
+    <div>
+      <h2 class="cta-title en-content">Ready to build your dedicated team?</h2>
+      <h2 class="cta-title nl-content hidden">Klaar om jouw dedicated team op te bouwen?</h2>
+      <p class="cta-sub en-content">Book a free 30-minute call. Walk away with a clear plan — no pressure, no commitments.</p>
+      <p class="cta-sub nl-content hidden">Plan een gratis gesprek van 30 minuten. Vertrek met een helder plan — geen druk, geen verplichtingen.</p>
+    </div>
+    <div class="cta-actions">
+      <button class="btn-white en-content">Book a free call →</button>
+      <button class="btn-white nl-content hidden">Plan een gratis gesprek →</button>
+      <button class="btn-outline-white en-content">View services</button>
+      <button class="btn-outline-white nl-content hidden">Bekijk diensten</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="logo" style="color:white;">Outsource<span>Partner</span>.nl</div>
+      <p class="footer-tagline en-content">Premium BPO & remote team solutions for European businesses.</p>
+      <p class="footer-tagline nl-content hidden">Premium BPO & remote teamoplossingen voor Europese bedrijven.</p>
+    </div>
+    <div class="footer-col">
+      <h4 class="en-content">Services</h4><h4 class="nl-content hidden">Diensten</h4>
+      <a href="#" class="en-content">Customer Support</a><a href="#" class="nl-content hidden">Klantenservice</a>
+      <a href="#" class="en-content">Virtual Assistants</a><a href="#" class="nl-content hidden">Virtuele Assistenten</a>
+      <a href="#" class="en-content">Lead Generation</a><a href="#" class="nl-content hidden">Leadgeneratie</a>
+      <a href="#" class="en-content">Back Office</a><a href="#" class="nl-content hidden">Back Office</a>
+    </div>
+    <div class="footer-col">
+      <h4 class="en-content">Markets</h4><h4 class="nl-content hidden">Markten</h4>
+      <a href="#">🇳🇱 Netherlands</a>
+      <a href="#">🇧🇪 Belgium</a>
+      <a href="#">🇩🇪 Germany</a>
+      <a href="#">🇫🇷 France</a>
+    </div>
+    <div class="footer-col">
+      <h4 class="en-content">Company</h4><h4 class="nl-content hidden">Bedrijf</h4>
+      <a href="#" class="en-content">About us</a><a href="#" class="nl-content hidden">Over ons</a>
+      <a href="#">Contact</a>
+      <a href="#" class="en-content">Privacy Policy</a><a href="#" class="nl-content hidden">Privacybeleid</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy en-content">© 2025 OutsourcePartner.nl — All rights reserved</span>
+    <span class="footer-copy nl-content hidden">© 2025 OutsourcePartner.nl — Alle rechten voorbehouden</span>
+    <div class="footer-eu">
+      <span class="eu-badge">🇪🇺 EU-aligned</span>
+      <span>GDPR compliant · Egypt-based operations</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function setLang(lang) {
+  const enEls = document.querySelectorAll('.en-content');
+  const nlEls = document.querySelectorAll('.nl-content');
+  const btnEn = document.getElementById('btn-en');
+  const btnNl = document.getElementById('btn-nl');
+  if (lang === 'nl') {
+    enEls.forEach(el => el.classList.add('hidden'));
+    nlEls.forEach(el => el.classList.remove('hidden'));
+    btnEn.classList.remove('active');
+    btnNl.classList.add('active');
+  } else {
+    nlEls.forEach(el => el.classList.add('hidden'));
+    enEls.forEach(el => el.classList.remove('hidden'));
+    btnNl.classList.remove('active');
+    btnEn.classList.add('active');
+  }
+}
+</script>
+</body>
+</html>
